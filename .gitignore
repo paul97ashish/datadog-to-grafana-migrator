@@ -1,0 +1,23 @@
+# Binaries
+*.exe
+bin/
+porter.exe
+
+# Coverage
+coverage
+coverage.out
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated reports
+testdata/grafana_output.json
+testdata/migration_debt.html
+testdata/migration_debt.txt

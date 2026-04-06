@@ -1,0 +1,29 @@
+Copyright (c) 2026 The Observability Porter Project
+
+All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+proprietary property of the project authors and are protected by copyright law
+and international treaty provisions.
+
+PERMITTED USE:
+- Personal use for migrating Datadog dashboards to Grafana
+- Internal organizational use within the project owner's environment
+- Modification for the purposes of contributing back to this project
+
+RESTRICTIONS:
+- Redistribution of the Software, in whole or in part, is prohibited without
+  explicit written permission from the project authors
+- Commercial resale or offering the Software as a hosted service is prohibited
+- Removal or alteration of copyright notices is prohibited
+- Reverse engineering, decompilation, or disassembly is prohibited except as
+  permitted by applicable law
+
+NO WARRANTY:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

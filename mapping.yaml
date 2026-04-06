@@ -1,0 +1,326 @@
+# Observability Porter - Metric Mapping Configuration
+# Maps Datadog metric names to Prometheus/Node Exporter equivalents
+#
+# Usage: porter migrate dashboard.json -m custom_mapping.yaml
+#
+# Phase 1: Standard Infrastructure Metrics (CPU, Memory, Disk, Network, Processes)
+# Phase 2: Databases, Cloud Providers, Containers, Applications (future)
+
+mapping:
+  # ==========================================
+  # CPU Metrics
+  # ==========================================
+  system.cpu.idle: node_cpu_seconds_total
+  system.cpu.user: node_cpu_seconds_total
+  system.cpu.system: node_cpu_seconds_total
+  system.cpu.iowait: node_cpu_seconds_total
+  system.cpu.stolen: node_cpu_seconds_total
+  system.cpu.nice: node_cpu_seconds_total
+  system.cpu.softirq: node_cpu_seconds_total
+  system.cpu.irq: node_cpu_seconds_total
+  system.cpu.guest: node_cpu_seconds_total
+  system.cpu.guest_nice: node_cpu_seconds_total
+  system.cpu.total: node_cpu_seconds_total
+  system.cpu.usage: node_cpu_seconds_total
+  system.cpu.interrupt: node_cpu_seconds_total
+  system.cpu.privileged: node_cpu_seconds_total
+  system.cpu.dpc: node_cpu_seconds_total
+
+  # ==========================================
+  # Memory Metrics
+  # ==========================================
+  system.mem.free: node_memory_MemFree_bytes
+  system.mem.used: node_memory_MemTotal_bytes
+  system.mem.total: node_memory_MemTotal_bytes
+  system.mem.cached: node_memory_Cached_bytes
+  system.mem.buffered: node_memory_Buffers_bytes
+  system.mem.pct_usable: node_memory_MemAvailable_bytes
+  system.mem.available: node_memory_MemAvailable_bytes
+  system.mem.shared: node_memory_Shmem_bytes
+  system.mem.slab_reclaimable: node_memory_SReclaimable_bytes
+  system.mem.slab_unreclaimable: node_memory_SUnreclaim_bytes
+  system.mem.page_tables: node_memory_PageTables_bytes
+  system.mem.commit_as: node_memory_Committed_AS_bytes
+  system.mem.commit_limit: node_memory_CommitLimit_bytes
+  system.mem.swap_cached: node_memory_SwapCached_bytes
+  system.mem.active: node_memory_Active_bytes
+  system.mem.inactive: node_memory_Inactive_bytes
+  system.mem.dirty: node_memory_Dirty_bytes
+  system.mem.writeback: node_memory_Writeback_bytes
+  system.mem.anon_pages: node_memory_AnonPages_bytes
+  system.mem.mapped: node_memory_Mapped_bytes
+  system.mem.hugepages_total: node_memory_HugePages_Total
+  system.mem.hugepages_free: node_memory_HugePages_Free
+
+  # ==========================================
+  # Swap Metrics
+  # ==========================================
+  system.swap.total: node_memory_SwapTotal_bytes
+  system.swap.free: node_memory_SwapFree_bytes
+  system.swap.used: node_memory_SwapTotal_bytes
+  system.swap.cached: node_memory_SwapCached_bytes
+  system.swap.pct_free: node_memory_SwapFree_bytes
+
+  # ==========================================
+  # Disk Metrics
+  # ==========================================
+  system.disk.total: node_filesystem_size_bytes
+  system.disk.used: node_filesystem_size_bytes
+  system.disk.free: node_filesystem_avail_bytes
+  system.disk.in_use: node_filesystem_size_bytes
+  system.disk.pct_free: node_filesystem_avail_bytes
+  system.disk.pct_used: node_filesystem_size_bytes
+  system.disk.read_time: node_disk_read_time_seconds_total
+  system.disk.write_time: node_disk_write_time_seconds_total
+  system.disk.io_time: node_disk_io_time_seconds_total
+  system.disk.io_time_weighted: node_disk_io_time_weighted_seconds_total
+  system.disk.pending_operations: node_disk_io_now
+
+  # ==========================================
+  # Disk I/O Metrics
+  # ==========================================
+  system.io.r_s: node_disk_reads_completed_total
+  system.io.w_s: node_disk_writes_completed_total
+  system.io.read_bytes: node_disk_read_bytes_total
+  system.io.write_bytes: node_disk_written_bytes_total
+  system.io.avg_q_sz: node_disk_io_time_weighted_seconds_total
+  system.io.avg_req_sz: node_disk_io_time_seconds_total
+  system.io.await: node_disk_io_time_seconds_total
+  system.io.svc_time: node_disk_io_time_seconds_total
+  system.io.util: node_disk_io_time_weighted_seconds_total
+  system.io.iops: node_disk_ios_in_progress
+
+  # ==========================================
+  # Load Average
+  # ==========================================
+  system.load.1: node_load1
+  system.load.5: node_load5
+  system.load.15: node_load15
+
+  # ==========================================
+  # Network Metrics
+  # ==========================================
+  system.net.bytes_rcvd: node_network_receive_bytes_total
+  system.net.bytes_sent: node_network_transmit_bytes_total
+  system.net.packets_rcvd: node_network_receive_packets_total
+  system.net.packets_sent: node_network_transmit_packets_total
+  system.net.errors_in: node_network_receive_errs_total
+  system.net.errors_out: node_network_transmit_errs_total
+  system.net.dropped_in: node_network_receive_drop_total
+  system.net.dropped_out: node_network_transmit_drop_total
+  system.net.tcp.retransmit: node_netstat_Tcp_RetransSegs
+  system.net.tcp.active_opens: node_netstat_Tcp_ActiveOpens
+  system.net.tcp.passive_opens: node_netstat_Tcp_PassiveOpens
+  system.net.tcp.in_segs: node_netstat_Tcp_InSegs
+  system.net.tcp.out_segs: node_netstat_Tcp_OutSegs
+  system.net.tcp.conn_established: node_netstat_Tcp_CurrEstab
+  system.net.udp.in_datagrams: node_netstat_Udp_InDatagrams
+  system.net.udp.out_datagrams: node_netstat_Udp_OutDatagrams
+  system.net.udp.in_errors: node_netstat_Udp_InErrors
+  system.net.udp.no_ports: node_netstat_Udp_NoPorts
+  system.net.connections: node_netstat_Tcp_CurrEstab
+  system.net.bytest_sent: node_network_transmit_bytes_total
+  system.net.bytest_rcvd: node_network_receive_bytes_total
+
+  # ==========================================
+  # System/Uptime Metrics
+  # ==========================================
+  system.uptime: node_time_seconds
+  system.uptime.total: node_time_seconds
+  system.core.count: node_cpu_info
+  system.fds.open: node_filefd_allocated
+  system.fds.max: node_filefd_maximum
+  system.processes.running: node_procs_running
+  system.processes.total: node_procs_blocked
+  system.processes.fork_rate: node_forks_total
+  system.processes.context_switches: node_context_switches_total
+  system.processes.interrupts: node_intr_total
+  system.processes.threads: node_procs_running
+
+  # ==========================================
+  # Process Metrics
+  # ==========================================
+  system.processes.pid_count: node_procs_running
+  process.open_file_descriptors: process_open_fds
+  process.max_file_descriptors: process_max_fds
+  process.cpu.seconds_total: process_cpu_seconds_total
+  process.resident_memory_bytes: process_resident_memory_bytes
+  process.virtual_memory_bytes: process_virtual_memory_bytes
+  process.threads: process_threads
+
+  # ==========================================
+  # NTP/Time Metrics
+  # ==========================================
+  system.clock.offset: ntp_offset_seconds
+  system.clock.synced: ntp_synced
+
+  # ==========================================
+  # Docker/Container Metrics (Basic)
+  # ==========================================
+  docker.cpu.usage: container_cpu_usage_seconds_total
+  docker.cpu.system: container_cpu_system_seconds_total
+  docker.cpu.user: container_cpu_user_seconds_total
+  docker.mem.usage: container_memory_usage_bytes
+  docker.mem.cache: container_memory_cache
+  docker.mem.rss: container_memory_rss
+  docker.mem.swap: container_memory_swap
+  docker.mem.failcnt: container_memory_failcnt
+  docker.mem.limit: container_memory_max_usage_bytes
+  docker.net.bytes_sent: container_network_transmit_bytes_total
+  docker.net.bytes_rcvd: container_network_receive_bytes_total
+  docker.throttling.throttled_periods: container_cpu_cfs_throttled_periods_total
+  docker.throttling.periods: container_cpu_cfs_periods_total
+  docker.disk.read_bytes: container_fs_reads_bytes_total
+  docker.disk.write_bytes: container_fs_writes_bytes_total
+  docker.disk.reads: container_fs_reads_total
+  docker.disk.writes: container_fs_writes_total
+
+  # ==========================================
+  # Kubernetes Metrics (Basic)
+  # ==========================================
+  kubernetes.cpu.requests: kube_pod_container_resource_requests_cpu_cores
+  kubernetes.cpu.limits: kube_pod_container_resource_limits_cpu_cores
+  kubernetes.cpu.usage: container_cpu_usage_seconds_total
+  kubernetes.memory.requests: kube_pod_container_resource_requests_memory_bytes
+  kubernetes.memory.limits: kube_pod_container_resource_limits_memory_bytes
+  kubernetes.memory.usage: container_memory_usage_bytes
+  kubernetes.pods.running: kube_pod_status_phase
+  kubernetes.node.status: kube_node_status_condition
+  kubernetes.deployment.replicas: kube_deployment_spec_replicas
+  kubernetes.deployment.replicas.available: kube_deployment_status_replicas_available
+
+  # ==========================================
+  # MySQL Metrics
+  # ==========================================
+  mysql.queries: mysql_global_status_queries
+  mysql.questions: mysql_global_status_questions
+  mysql.slow_queries: mysql_global_status_slow_queries
+  mysql.connections: mysql_global_status_connections
+  mysql.connections.max: mysql_global_variables_max_connections
+  mysql.bytes_sent: mysql_global_status_bytes_sent
+  mysql.bytes_received: mysql_global_status_bytes_received
+  mysql.innodb.buffer_pool.pages: mysql_global_status_innodb_buffer_pool_pages_total
+  mysql.innodb.buffer_pool.hit_rate: mysql_global_status_innodb_buffer_pool_read_requests
+  mysql.innodb.row_lock_time: mysql_global_status_innodb_row_lock_time
+  mysql.innodb.row_lock_waits: mysql_global_status_innodb_row_lock_waits
+  mysql.threads.connected: mysql_global_status_threads_connected
+  mysql.threads.running: mysql_global_status_threads_running
+  mysql.replication.seconds_behind_master: mysql_slave_status_seconds_behind_master
+  mysql.replication.status: mysql_slave_status_slave_sql_running
+  mysql.table.locks.immediate: mysql_global_status_table_locks_immediate
+  mysql.table.locks.waited: mysql_global_status_table_locks_waited
+
+  # ==========================================
+  # PostgreSQL Metrics
+  # ==========================================
+  postgresql.connections: pg_stat_activity_count
+  postgresql.deadlocks: pg_stat_database_deadlocks
+  postgresql.temp_bytes: pg_stat_database_temp_bytes
+  postgresql.temp_files: pg_stat_database_temp_files
+  postgresql.tuples.returned: pg_stat_database_tup_returned
+  postgresql.tuples.fetched: pg_stat_database_tup_fetched
+  postgresql.tuples.inserted: pg_stat_database_tup_inserted
+  postgresql.tuples.updated: pg_stat_database_tup_updated
+  postgresql.tuples.deleted: pg_stat_database_tup_deleted
+  postgresql.transactions: pg_stat_database_xact_commit
+  postgresql.transactions.rollback: pg_stat_database_xact_rollback
+  postgresql.locks: pg_locks_count
+  postgresql.replication.lag: pg_replication_lag
+  postgresql.bgwriter.buffers_alloc: pg_stat_bgwriter_buffers_alloc
+  postgresql.bgwriter.buffers_checkpoint: pg_stat_bgwriter_buffers_checkpoint
+  postgresql.db.size: pg_database_size_bytes
+
+  # ==========================================
+  # Redis Metrics
+  # ==========================================
+  redis.clients.connected: redis_connected_clients
+  redis.clients.blocked: redis_blocked_clients
+  redis.memory.used: redis_memory_used_bytes
+  redis.memory.max: redis_memory_max_bytes
+  redis.memory.rss: redis_memory_used_rss_bytes
+  redis.commands.processed: redis_total_commands_processed
+  redis.commands.per_sec: redis_total_commands_processed
+  redis.connections.per_sec: redis_total_connections_received
+  redis.keyspace.hits: redis_keyspace_hits
+  redis.keyspace.misses: redis_keyspace_misses
+  redis.evicted.keys: redis_evicted_keys_total
+  redis.expired.keys: redis_expired_keys_total
+  redis.keys: redis_db_keys
+  redis.expires: redis_db_keys_expiring
+  redis.replication.offset: redis_master_repl_offset
+  redis.uptime: redis_uptime_in_seconds
+
+  # ==========================================
+  # Nginx Metrics
+  # ==========================================
+  nginx.connections.active: nginx_connections_active
+  nginx.connections.reading: nginx_connections_reading
+  nginx.connections.writing: nginx_connections_writing
+  nginx.connections.waiting: nginx_connections_waiting
+  nginx.connections.accepted: nginx_connections_accepted
+  nginx.connections.handled: nginx_connections_handled
+  nginx.requests: nginx_http_requests_total
+  nginx.requests.per_sec: nginx_http_requests_total
+
+  # ==========================================
+  # Apache Metrics
+  # ==========================================
+  apache.busy_workers: apache_workers_busy
+  apache.idle_workers: apache_workers_idle
+  apache.uptime: apache_uptime_seconds_total
+  apache.requests: apache_accesses_total
+  apache.bytes: apache_sent_kilobytes_total
+  apache.cpu.load: apache_cpuload
+  apache.conns.total: apache_connections
+
+  # ==========================================
+  # HTTP/Service Metrics (Common Patterns)
+  # ==========================================
+  http.request.count: http_requests_total
+  http.request.duration: http_request_duration_seconds
+  http.request.size: http_request_size_bytes
+  http.response.size: http_response_size_bytes
+  http.errors: http_requests_total
+
+  # ==========================================
+  # JVM Metrics
+  # ==========================================
+  jvm.mem.heap.used: jvm_memory_bytes_used_heap
+  jvm.mem.heap.max: jvm_memory_bytes_max_heap
+  jvm.mem.nonheap.used: jvm_memory_bytes_used_nonheap
+  jvm.gc.collection.count: jvm_gc_collection_seconds_count
+  jvm.gc.collection.time: jvm_gc_collection_seconds_sum
+  jvm.threads.peak: jvm_threads_peak
+  jvm.threads.live: jvm_threads_live
+  jvm.threads.daemon: jvm_threads_daemon
+  jvm.classes.loaded: jvm_classes_loaded
+
+  # ==========================================
+  # AWS CloudWatch Metrics (Common)
+  # ==========================================
+  aws.ec2.cpuutilization: aws_ec2_cpuutilization_average
+  aws.ec2.network_in: aws_ec2_networkin_sum
+  aws.ec2.network_out: aws_ec2_networkout_sum
+  aws.ec2.disk_read_ops: aws_ec2_diskreadops_sum
+  aws.ec2.disk_write_ops: aws_ec2_diskwriteops_sum
+  aws.ec2.status_check_failed: aws_ec2_statuscheckfailed_sum
+  aws.rds.cpuutilization: aws_rds_cpuutilization_average
+  aws.rds.free_storage: aws_rds_free_storage_space_average
+  aws.rds.database_connections: aws_rds_databaseconnections_average
+  aws.elb.request_count: aws_elb_requestcount_sum
+  aws.elb.latency: aws_elb_latency_average
+  aws.elb.healthy_host_count: aws_elb_healthyhostcount_average
+  aws.s3.bucket_size: aws_s3_bucket_size_bytes_average
+  aws.s3.number_of_objects: aws_s3_number_of_objects_average
+  aws.lambda.duration: aws_lambda_duration_average
+  aws.lambda.errors: aws_lambda_errors_sum
+  aws.lambda.invocations: aws_lambda_invocations_sum
+
+  # ==========================================
+  # GCP Monitoring Metrics (Common)
+  # ==========================================
+  gce.instance.cpu.utilization: compute_googleapis_com_instance_cpu_utilization
+  gce.instance.network.received_bytes: compute_googleapis_com_instance_network_received_bytes_count
+  gce.instance.network.sent_bytes: compute_googleapis_com_instance_network_sent_bytes_count
+  gce.instance.disk.read_bytes: compute_googleapis_com_instance_disk_read_bytes_count
+  gce.instance.disk.write_bytes: compute_googleapis_com_instance_disk_write_bytes_count

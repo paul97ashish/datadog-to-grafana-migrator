@@ -1,0 +1,712 @@
+{
+  "title": "Complex Multi-Service Infrastructure Dashboard",
+  "description": "Production monitoring for a microservices architecture with multiple edge cases",
+  "widgets": [
+    {
+      "id": 1,
+      "title": "CPU Usage - All Hosts",
+      "definition": {
+        "type": "timeseries",
+        "title": "CPU Usage - All Hosts",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production,region:us-east-1} by {host,service}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 2,
+      "title": "Memory Pressure",
+      "definition": {
+        "type": "timeseries",
+        "title": "Memory Pressure",
+        "requests": [
+          {
+            "q": "max:system.mem.used{env:production} by {host}",
+            "aggregator": "max",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 3,
+      "title": "Disk Utilization",
+      "definition": {
+        "type": "query_value",
+        "title": "Disk Utilization",
+        "requests": [
+          {
+            "q": "sum:system.disk.used{env:production,mount:/data}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 4, "w": 4, "h": 3 }
+    },
+    {
+      "id": 4,
+      "title": "Network Ingress",
+      "definition": {
+        "type": "timeseries",
+        "title": "Network Ingress",
+        "requests": [
+          {
+            "q": "sum:system.net.bytes_rcvd{env:production} by {host,interface}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 4, "w": 4, "h": 3 }
+    },
+    {
+      "id": 5,
+      "title": "Network Egress",
+      "definition": {
+        "type": "timeseries",
+        "title": "Network Egress",
+        "requests": [
+          {
+            "q": "sum:system.net.bytes_sent{env:production} by {host,interface}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 4, "w": 4, "h": 3 }
+    },
+    {
+      "id": 6,
+      "title": "Load Average 1m",
+      "definition": {
+        "type": "timeseries",
+        "title": "Load Average 1m",
+        "requests": [
+          {
+            "q": "avg:system.load.1{env:production}.rollup(5m)",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 7, "w": 4, "h": 4 }
+    },
+    {
+      "id": 7,
+      "title": "Load Average 5m",
+      "definition": {
+        "type": "timeseries",
+        "title": "Load Average 5m",
+        "requests": [
+          {
+            "q": "avg:system.load.5{env:production}.rollup(10m)",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 7, "w": 4, "h": 4 }
+    },
+    {
+      "id": 8,
+      "title": "Load Average 15m",
+      "definition": {
+        "type": "timeseries",
+        "title": "Load Average 15m",
+        "requests": [
+          {
+            "q": "avg:system.load.15{env:production}.rollup(15m)",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 7, "w": 4, "h": 4 }
+    },
+    {
+      "id": 9,
+      "title": "Request Count (Counter)",
+      "definition": {
+        "type": "timeseries",
+        "title": "Request Count (Counter)",
+        "requests": [
+          {
+            "q": "sum:system.net.bytes_rcvd{service:api-gateway}.as_count()",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 11, "w": 6, "h": 4 }
+    },
+    {
+      "id": 10,
+      "title": "Swap Usage",
+      "definition": {
+        "type": "timeseries",
+        "title": "Swap Usage",
+        "requests": [
+          {
+            "q": "avg:system.swap.used{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 11, "w": 6, "h": 4 }
+    },
+    {
+      "id": 11,
+      "title": "IO Wait",
+      "definition": {
+        "type": "timeseries",
+        "title": "IO Wait",
+        "requests": [
+          {
+            "q": "avg:system.cpu.iowait{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 15, "w": 4, "h": 4 }
+    },
+    {
+      "id": 12,
+      "title": "Disk Reads/sec",
+      "definition": {
+        "type": "timeseries",
+        "title": "Disk Reads/sec",
+        "requests": [
+          {
+            "q": "sum:system.io.r_s{env:production} by {device}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 15, "w": 4, "h": 4 }
+    },
+    {
+      "id": 13,
+      "title": "Disk Writes/sec",
+      "definition": {
+        "type": "timeseries",
+        "title": "Disk Writes/sec",
+        "requests": [
+          {
+            "q": "sum:system.io.w_s{env:production} by {device}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 15, "w": 4, "h": 4 }
+    },
+    {
+      "id": 14,
+      "title": "Uptime",
+      "definition": {
+        "type": "query_value",
+        "title": "Uptime",
+        "requests": [
+          {
+            "q": "last:system.uptime{env:production}",
+            "aggregator": "last",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 19, "w": 3, "h": 3 }
+    },
+    {
+      "id": 15,
+      "title": "Packets Received",
+      "definition": {
+        "type": "timeseries",
+        "title": "Packets Received",
+        "requests": [
+          {
+            "q": "sum:system.net.packets_rcvd{env:production} by {host}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 3, "y": 19, "w": 4, "h": 3 }
+    },
+    {
+      "id": 16,
+      "title": "Packets Sent",
+      "definition": {
+        "type": "timeseries",
+        "title": "Packets Sent",
+        "requests": [
+          {
+            "q": "sum:system.net.packets_sent{env:production} by {host}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 7, "y": 19, "w": 5, "h": 3 }
+    },
+    {
+      "id": 17,
+      "title": "Anomaly Detection - CPU",
+      "definition": {
+        "type": "timeseries",
+        "title": "Anomaly Detection - CPU",
+        "requests": [
+          {
+            "q": "avg:anomalous(system.cpu.idle{env:production})",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 22, "w": 4, "h": 4 }
+    },
+    {
+      "id": 18,
+      "title": "Watchdog Alert",
+      "definition": {
+        "type": "timeseries",
+        "title": "Watchdog Alert",
+        "requests": [
+          {
+            "q": "avg:watchdog(system.mem.used{env:production})",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 22, "w": 4, "h": 4 }
+    },
+    {
+      "id": 19,
+      "title": "Forecast - Disk Growth",
+      "definition": {
+        "type": "timeseries",
+        "title": "Forecast - Disk Growth",
+        "requests": [
+          {
+            "q": "avg:forecast(system.disk.used{env:production})",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 22, "w": 4, "h": 4 }
+    },
+    {
+      "id": 20,
+      "title": "Memory Cached",
+      "definition": {
+        "type": "timeseries",
+        "title": "Memory Cached",
+        "requests": [
+          {
+            "q": "avg:system.mem.cached{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 26, "w": 4, "h": 4 }
+    },
+    {
+      "id": 21,
+      "title": "Memory Free",
+      "definition": {
+        "type": "timeseries",
+        "title": "Memory Free",
+        "requests": [
+          {
+            "q": "avg:system.mem.free{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 26, "w": 4, "h": 4 }
+    },
+    {
+      "id": 22,
+      "title": "Memory Buffered",
+      "definition": {
+        "type": "timeseries",
+        "title": "Memory Buffered",
+        "requests": [
+          {
+            "q": "avg:system.mem.buffered{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 26, "w": 4, "h": 4 }
+    },
+    {
+      "id": 23,
+      "title": "Disk Free Space",
+      "definition": {
+        "type": "query_value",
+        "title": "Disk Free Space",
+        "requests": [
+          {
+            "q": "min:system.disk.free{env:production,mount:/data}",
+            "aggregator": "min",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 30, "w": 4, "h": 3 }
+    },
+    {
+      "id": 24,
+      "title": "Disk Total Size",
+      "definition": {
+        "type": "query_value",
+        "title": "Disk Total Size",
+        "requests": [
+          {
+            "q": "avg:system.disk.total{env:production,mount:/data}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 30, "w": 4, "h": 3 }
+    },
+    {
+      "id": 25,
+      "title": "CPU User Time",
+      "definition": {
+        "type": "timeseries",
+        "title": "CPU User Time",
+        "requests": [
+          {
+            "q": "avg:system.cpu.user{env:production} by {host,core}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 30, "w": 4, "h": 4 }
+    },
+    {
+      "id": 26,
+      "title": "CPU System Time",
+      "definition": {
+        "type": "timeseries",
+        "title": "CPU System Time",
+        "requests": [
+          {
+            "q": "avg:system.cpu.system{env:production} by {host,core}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 33, "w": 4, "h": 4 }
+    },
+    {
+      "id": 27,
+      "title": "CPU Stolen Time",
+      "definition": {
+        "type": "timeseries",
+        "title": "CPU Stolen Time",
+        "requests": [
+          {
+            "q": "avg:system.cpu.stolen{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 33, "w": 4, "h": 4 }
+    },
+    {
+      "id": 28,
+      "title": "Swap Free",
+      "definition": {
+        "type": "timeseries",
+        "title": "Swap Free",
+        "requests": [
+          {
+            "q": "avg:system.swap.free{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 33, "w": 4, "h": 4 }
+    },
+    {
+      "id": 29,
+      "title": "Swap Total",
+      "definition": {
+        "type": "query_value",
+        "title": "Swap Total",
+        "requests": [
+          {
+            "q": "avg:system.swap.total{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 37, "w": 4, "h": 3 }
+    },
+    {
+      "id": 30,
+      "title": "Disk In Use Percentage",
+      "definition": {
+        "type": "query_value",
+        "title": "Disk In Use Percentage",
+        "requests": [
+          {
+            "q": "avg:system.disk.in_use{env:production,mount:/data}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 37, "w": 4, "h": 3 }
+    },
+    {
+      "id": 31,
+      "title": "IO Await Time",
+      "definition": {
+        "type": "timeseries",
+        "title": "IO Await Time",
+        "requests": [
+          {
+            "q": "avg:system.io.await{env:production} by {device}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 37, "w": 4, "h": 4 }
+    },
+    {
+      "id": 32,
+      "title": "ML-Based Prediction",
+      "definition": {
+        "type": "timeseries",
+        "title": "ML-Based Prediction",
+        "requests": [
+          {
+            "q": "avg:predict(system.load.1{env:production})",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 40, "w": 6, "h": 4 }
+    },
+    {
+      "id": 33,
+      "title": "Top Hosts by CPU",
+      "definition": {
+        "type": "toplist",
+        "title": "Top Hosts by CPU",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 40, "w": 6, "h": 4 }
+    },
+    {
+      "id": 34,
+      "title": "Host Map",
+      "definition": {
+        "type": "hostmap",
+        "title": "Host Map",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 44, "w": 6, "h": 4 }
+    },
+    {
+      "id": 35,
+      "title": "Distribution",
+      "definition": {
+        "type": "distribution",
+        "title": "Distribution",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 44, "w": 6, "h": 4 }
+    },
+    {
+      "id": 36,
+      "title": "Change Widget",
+      "definition": {
+        "type": "change",
+        "title": "Change Widget",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 48, "w": 4, "h": 3 }
+    },
+    {
+      "id": 37,
+      "title": "Query Table",
+      "definition": {
+        "type": "query_table",
+        "title": "Query Table",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 48, "w": 4, "h": 3 }
+    },
+    {
+      "id": 38,
+      "title": "Service Map",
+      "definition": {
+        "type": "service_map",
+        "title": "Service Map",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 48, "w": 4, "h": 3 }
+    },
+    {
+      "id": 39,
+      "title": "Note Widget",
+      "definition": {
+        "type": "note",
+        "title": "Dashboard Notes"
+      },
+      "layout": { "x": 0, "y": 51, "w": 12, "h": 2 }
+    },
+    {
+      "id": 40,
+      "title": "Group Widget",
+      "definition": {
+        "type": "group",
+        "title": "Infrastructure Group"
+      },
+      "layout": { "x": 0, "y": 53, "w": 12, "h": 6 }
+    },
+    {
+      "id": 41,
+      "title": "Check Status",
+      "definition": {
+        "type": "check_status",
+        "title": "Check Status",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 59, "w": 4, "h": 3 }
+    },
+    {
+      "id": 42,
+      "title": "Event Stream",
+      "definition": {
+        "type": "event_stream",
+        "title": "Event Stream",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 59, "w": 4, "h": 3 }
+    },
+    {
+      "id": 43,
+      "title": "Event Timeline",
+      "definition": {
+        "type": "event_timeline",
+        "title": "Event Timeline",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 59, "w": 4, "h": 3 }
+    },
+    {
+      "id": 44,
+      "title": "Log Stream",
+      "definition": {
+        "type": "log_stream",
+        "title": "Log Stream",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 62, "w": 6, "h": 4 }
+    },
+    {
+      "id": 45,
+      "title": "Geomap",
+      "definition": {
+        "type": "geomap",
+        "title": "Geomap",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{env:production} by {region}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 62, "w": 6, "h": 4 }
+    }
+  ]
+}

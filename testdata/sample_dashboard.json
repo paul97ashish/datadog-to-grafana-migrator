@@ -1,0 +1,118 @@
+{
+  "title": "Infrastructure Overview",
+  "description": "Sample Datadog dashboard for migration testing",
+  "widgets": [
+    {
+      "id": 1,
+      "title": "CPU Usage",
+      "definition": {
+        "type": "timeseries",
+        "title": "CPU Usage",
+        "requests": [
+          {
+            "q": "avg:system.cpu.idle{host:server1} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 2,
+      "title": "Memory Usage",
+      "definition": {
+        "type": "timeseries",
+        "title": "Memory Usage",
+        "requests": [
+          {
+            "q": "avg:system.mem.used{host:server1} by {host}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 3,
+      "title": "Disk Usage",
+      "definition": {
+        "type": "query_value",
+        "title": "Disk Usage",
+        "requests": [
+          {
+            "q": "avg:system.disk.used{host:server1}",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 4, "w": 4, "h": 3 }
+    },
+    {
+      "id": 4,
+      "title": "Network Traffic",
+      "definition": {
+        "type": "timeseries",
+        "title": "Network Traffic",
+        "requests": [
+          {
+            "q": "sum:system.net.bytes_rcvd{host:server1} by {host}",
+            "aggregator": "sum",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 4, "w": 4, "h": 3 }
+    },
+    {
+      "id": 5,
+      "title": "Anomaly Detection (Unsupported)",
+      "definition": {
+        "type": "timeseries",
+        "title": "Anomaly Detection",
+        "requests": [
+          {
+            "q": "avg:anomalous(system.cpu.idle{host:server1})",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 8, "y": 4, "w": 4, "h": 3 }
+    },
+    {
+      "id": 6,
+      "title": "Load Average",
+      "definition": {
+        "type": "timeseries",
+        "title": "Load Average",
+        "requests": [
+          {
+            "q": "avg:system.load.1{host:server1}.rollup(5m)",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 7, "w": 6, "h": 4 }
+    },
+    {
+      "id": 7,
+      "title": "Counter Metric",
+      "definition": {
+        "type": "timeseries",
+        "title": "Counter Metric",
+        "requests": [
+          {
+            "q": "avg:system.net.bytes_rcvd{host:server1}.as_count()",
+            "aggregator": "avg",
+            "data_source": "metrics"
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 7, "w": 6, "h": 4 }
+    }
+  ]
+}
